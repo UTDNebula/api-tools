@@ -15,10 +15,10 @@ import (
 
 	"github.com/PuerkitoBio/goquery"
 	"github.com/UTDNebula/api-tools/utils"
-	"github.com/UTDNebula/nebula-api/api/schema"
+	"github.com/UTDNebula/nebula-api/rest/schema"
 	"github.com/google/go-cmp/cmp"
 	"github.com/google/go-cmp/cmp/cmpopts"
-	"go.mongodb.org/mongo-driver/bson/primitive"
+	"go.mongodb.org/mongo-driver/v2/bson"
 )
 
 // TestData bundles a parser test input with its expected artifacts.
@@ -34,7 +34,7 @@ type TestData struct {
 // testData global dictionary containing the data from /testdata by folder name
 var testData map[string]TestData
 
-// TestMain loads parser fixtures and handles the -update flag for regenerating expectations.
+// TestMain loads parser fixtures and handles the `-update` flag for regenerating expectations.
 func TestMain(m *testing.M) {
 	update := flag.Bool("update", false, "Regenerates the expected output for the provided test inputs. Should only be used when you are 100% sure your code is correct! It will make all test pass :)")
 
@@ -132,10 +132,13 @@ func updateTestData() error {
 	}
 	defer os.RemoveAll(tempDir)
 
+	GradeMap, err = loadGrades("../static-data/grades")
+	if err != nil {
+		return err
+	}
+
 	//Fill temp dir with all the test cases and expected values
-
 	duplicates := make(map[string]bool)
-
 	for i, input := range utils.GetAllFilesWithExtension("testdata", ".html") {
 		parse(input)
 
@@ -214,38 +217,84 @@ func updateTestData() error {
 
 	//rerun parser to get Courses.json, Sections.json, Professors.json
 
-	//Parse(tempDir, tempDir, "../grade-data", false)
-	//Grade data isn't work with tests currently
-	Parse(tempDir, tempDir, "", false)
+	Parse(tempDir, tempDir, "../static-data/grades", false)
 
-	//overwrite the current test data with the new data
-	if err := os.RemoveAll("testdata"); err != nil {
-		return fmt.Errorf("failed to remove testdata: %v", err)
+	targetDir := "testdata"
+
+	err = filepath.Walk(tempDir, func(path string, info os.FileInfo, err error) error {
+		if err != nil {
+			return err
+		}
+
+		relPath, err := filepath.Rel(tempDir, path)
+		if err != nil {
+			return err
+		}
+		destPath := filepath.Join(targetDir, relPath)
+
+		if info.IsDir() {
+			return os.MkdirAll(destPath, 0755)
+		}
+
+		newContent, err := os.ReadFile(path)
+		if err != nil {
+			return err
+		}
+
+		if existingContent, err := os.ReadFile(destPath); err == nil {
+			if bytes.Equal(newContent, existingContent) {
+				return nil
+			}
+		}
+
+		log.Printf("Updating file: %s", destPath)
+		return os.WriteFile(destPath, newContent, 0644)
+	})
+
+	if err != nil {
+		return fmt.Errorf("failed to sync test data: %v", err)
 	}
 
-	if err := os.CopyFS("testdata", os.DirFS(tempDir)); err != nil {
-		return fmt.Errorf("failed to copy testdata: %v", err)
+	err = filepath.Walk(targetDir, func(path string, info os.FileInfo, err error) error {
+		if err != nil {
+			return err
+		}
+
+		relPath, err := filepath.Rel(targetDir, path)
+		if err != nil {
+			return err
+		}
+
+		srcPath := filepath.Join(tempDir, relPath)
+		if _, err := os.Stat(srcPath); os.IsNotExist(err) {
+			log.Printf("Removing stale file: %s", path)
+			return os.RemoveAll(path)
+		}
+		return nil
+	})
+
+	if err != nil {
+		return fmt.Errorf("failed to cleanup stale data: %v", err)
 	}
 
-	//reset maps to avoid side effects. maybe parser should be an object?
 	clearGlobals()
 	return nil
 }
 
 func clearGlobals() {
-	Sections = make(map[primitive.ObjectID]*schema.Section)
+	Sections = make(map[bson.ObjectID]*schema.Section)
 	Courses = make(map[string]*schema.Course)
 	Professors = make(map[string]*schema.Professor)
-	CourseIDMap = make(map[primitive.ObjectID]string)
-	ProfessorIDMap = make(map[primitive.ObjectID]string)
-	ReqParsers = make(map[primitive.ObjectID]func())
+	CourseIDMap = make(map[bson.ObjectID]string)
+	ProfessorIDMap = make(map[bson.ObjectID]string)
+	ReqParsers = make(map[bson.ObjectID]func())
 }
 
 // TestParse verifies that parsing input fixtures generates the expected JSON exports.
 func TestParse(t *testing.T) {
 	tempDir := t.TempDir()
-	// todo fix grade data, csvPath = ./grade-data panics
-	Parse("testdata", tempDir, "", false)
+
+	Parse("testdata", tempDir, "../static-data/grades", false)
 
 	OutputCourses, err := unmarshallFile[[]schema.Course](filepath.Join(tempDir, "courses.json"))
 	if err != nil {
@@ -277,8 +326,8 @@ func TestParse(t *testing.T) {
 		t.Errorf("failded to load expected sections.json %v", err)
 	}
 
-	//Build helper maps as needed
-	CoursesById := make(map[primitive.ObjectID]schema.Course)
+	//Build the ValueByID maps, this is used to for comparing because we cant directly compare ids
+	CoursesById := make(map[bson.ObjectID]schema.Course)
 	for _, course := range OutputCourses {
 		CoursesById[course.Id] = course
 	}
@@ -286,7 +335,7 @@ func TestParse(t *testing.T) {
 		CoursesById[course.Id] = course
 	}
 
-	ProfessorsByID := make(map[primitive.ObjectID]schema.Professor)
+	ProfessorsByID := make(map[bson.ObjectID]schema.Professor)
 	for _, prof := range OutputProfessors {
 		ProfessorsByID[prof.Id] = prof
 	}
@@ -294,7 +343,7 @@ func TestParse(t *testing.T) {
 		ProfessorsByID[prof.Id] = prof
 	}
 
-	SectionsByID := make(map[primitive.ObjectID]schema.Section)
+	SectionsByID := make(map[bson.ObjectID]schema.Section)
 	for _, section := range OutputSections {
 		SectionsByID[section.Id] = section
 	}
@@ -317,6 +366,18 @@ func TestParse(t *testing.T) {
 			if outputCourse, ok := CoursesByKey[key]; ok {
 				diff := cmp.Diff(expectedCourse, outputCourse,
 					cmpopts.IgnoreFields(schema.Course{}, "Id"),
+					cmp.Transformer("Sections", func(sections []bson.ObjectID) []string {
+						result := make([]string, 0, len(sections))
+						for _, id := range sections {
+							if section, ok := SectionsByID[id]; ok {
+								//We don't need to check sections for correctness, just check that the reference is correct
+								result = append(result, section.Section_number)
+							} else {
+								result = append(result, "")
+							}
+						}
+						return result
+					}),
 				)
 
 				if diff != "" {
@@ -362,7 +423,7 @@ func TestParse(t *testing.T) {
 
 				diff := cmp.Diff(expectedProfessor, outputProfessor,
 					cmpopts.IgnoreFields(schema.Professor{}, "Id"),
-					cmp.Transformer("Sections", func(sections []primitive.ObjectID) []string {
+					cmp.Transformer("Sections", func(sections []bson.ObjectID) []string {
 						result := make([]string, 0, len(sections))
 						for _, id := range sections {
 							if section, ok := SectionsByID[id]; ok {
@@ -412,7 +473,13 @@ func TestParse(t *testing.T) {
 			if outputSection, ok := SectionsByClass[key]; ok {
 				diff := cmp.Diff(expectedSection, outputSection,
 					cmpopts.IgnoreFields(schema.Section{}, "Id"),
-					cmp.Transformer("Professors", func(profIds []primitive.ObjectID) []string {
+					cmp.Transformer("Course_reference", func(id bson.ObjectID) string {
+						if c, ok := CoursesById[id]; ok {
+							return c.Course_number + c.Catalog_year
+						}
+						return ""
+					}),
+					cmp.Transformer("Professors", func(profIds []bson.ObjectID) []string {
 						result := make([]string, 0, len(profIds))
 						for _, id := range profIds {
 							if professor, ok := ProfessorsByID[id]; ok {

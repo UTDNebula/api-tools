@@ -1,6 +1,6 @@
 [
 	{
-		"_id": "67d07ee0c972c18731e23be1",
+		"_id": "69cda9299bb0b8cd4cf4c726",
 		"first_name": "Peter",
 		"last_name": "Lewin",
 		"titles": [
@@ -17,12 +17,7 @@
 		"image_uri": "",
 		"office_hours": null,
 		"sections": [
-			{
-				"subject_prefix": "BA",
-				"course_number": "1320",
-				"section_number": "501",
-				"term": "25S"
-			}
+			"69cda9299bb0b8cd4cf4c725"
 		]
 	}
 ]

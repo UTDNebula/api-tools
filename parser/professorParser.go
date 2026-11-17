@@ -6,8 +6,8 @@ import (
 	"github.com/PuerkitoBio/goquery"
 
 	"github.com/UTDNebula/api-tools/utils"
-	"github.com/UTDNebula/nebula-api/api/schema"
-	"go.mongodb.org/mongo-driver/bson/primitive"
+	"github.com/UTDNebula/nebula-api/rest/schema"
+	"go.mongodb.org/mongo-driver/v2/bson"
 )
 
 func parseProfessors(sectionKey schema.ProfSectionKey, rowInfo map[string]*goquery.Selection) []schema.ProfessorKey {
@@ -42,7 +42,7 @@ func parseProfessors(sectionKey schema.ProfSectionKey, rowInfo map[string]*goque
 		}
 
 		prof = &schema.Professor{}
-		prof.Id = primitive.NewObjectID()
+		prof.Id = bson.NewObjectID()
 		prof.First_name = firstName
 		prof.Last_name = lastName
 		prof.Titles = []string{utils.TrimWhitespace(match[2])}

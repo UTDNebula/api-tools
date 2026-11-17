@@ -1,6 +1,6 @@
 [
 	{
-		"_id": "67d07ee0c972c18731e23be4",
+		"_id": "69cda9299bb0b8cd4cf4c729",
 		"first_name": "Tian",
 		"last_name": "Hong",
 		"titles": [
@@ -17,12 +17,7 @@
 		"image_uri": "",
 		"office_hours": null,
 		"sections": [
-			{
-				"subject_prefix": "BIOL",
-				"course_number": "6111",
-				"section_number": "016",
-				"term": "25S"
-			}
+			"69cda9299bb0b8cd4cf4c728"
 		]
 	}
 ]

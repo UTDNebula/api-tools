@@ -7,8 +7,8 @@ import (
 
 	"github.com/PuerkitoBio/goquery"
 	"github.com/UTDNebula/api-tools/utils"
-	"github.com/UTDNebula/nebula-api/api/schema"
-	"go.mongodb.org/mongo-driver/bson/primitive"
+	"github.com/UTDNebula/nebula-api/rest/schema"
+	"go.mongodb.org/mongo-driver/v2/bson"
 	"golang.org/x/net/html/atom"
 )
 
@@ -44,7 +44,7 @@ func parseSection(rowInfo map[string]*goquery.Selection, classInfo map[string]st
 	courseRef := parseCourse(courseNum, session, rowInfo, classInfo)
 	sectionNumber := getSectionNumber(classInfo)
 
-	id := primitive.NewObjectID()
+	id := bson.NewObjectID()
 
 	// Build compound keys
 	courseKey := schema.CourseKey{

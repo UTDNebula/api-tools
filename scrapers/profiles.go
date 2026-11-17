@@ -16,11 +16,11 @@ import (
 	"strings"
 
 	"github.com/UTDNebula/api-tools/utils"
-	"github.com/UTDNebula/nebula-api/api/schema"
+	"github.com/UTDNebula/nebula-api/rest/schema"
 	"github.com/chromedp/cdproto/cdp"
 	"github.com/chromedp/cdproto/runtime"
 	"github.com/chromedp/chromedp"
-	"go.mongodb.org/mongo-driver/bson/primitive"
+	"go.mongodb.org/mongo-driver/v2/bson"
 )
 
 // BASE_URL is the root listing endpoint for UTD professor profiles.
@@ -277,7 +277,7 @@ func ScrapeProfiles(outDir string) {
 		utils.VPrintf("Parsed list! #: %s, Office: %v", phoneNumber, office)
 
 		professors = append(professors, schema.Professor{
-			Id:           primitive.NewObjectID(),
+			Id:           bson.NewObjectID(),
 			First_name:   firstName,
 			Last_name:    lastName,
 			Titles:       titles,
@@ -287,7 +287,11 @@ func ScrapeProfiles(outDir string) {
 			Profile_uri:  link,
 			Image_uri:    imageUri,
 			Office_hours: []schema.Meeting{},
+<<<<<<< HEAD
 			Sections:     []schema.ProfSectionKey{},
+=======
+			Sections:     []bson.ObjectID{},
+>>>>>>> 22601c93bbcc29bd4497da99cca8f47268acb4f8
 		})
 
 		utils.VPrintf("Scraped profile for %s %s!", firstName, lastName)
