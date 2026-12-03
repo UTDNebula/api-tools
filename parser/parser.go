@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"path/filepath"
 	"time"
 
 	"github.com/UTDNebula/api-tools/utils"
@@ -66,7 +67,10 @@ func Parse(inDir string, outDir string, csvPath string, skipValidation bool) {
 	loadProfiles(inDir)
 
 	// Find paths of all scraped data
-	paths := utils.GetAllFilesWithExtension(inDir, ".html")
+	//paths := utils.GetAllFilesWithExtension(inDir, ".html")
+	// Scan html files in coursebook folder so evals aren't parsed
+	coursebookDir := filepath.Join(inDir, "coursebook")
+	paths := utils.GetAllFilesWithExtension(coursebookDir, ".html")
 	if !skipValidation {
 		log.Printf("Parsing and validating %d files...", len(paths))
 	} else {
