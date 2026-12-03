@@ -52,7 +52,7 @@ func init() {
 	}
 
 	// The correct mapping between sections and courses
-	sectionCourseMap = map[int]int{0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 4}
+	sectionCourseMap = map[int]int{0: 2, 1: 2, 2: 3, 3: 4, 4: 5, 5: 0, 6: 1}
 }
 
 // TestDuplicateCoursesFail expects duplicates to trigger validation panic.
@@ -262,8 +262,8 @@ func TestSectionReferenceProfFail(t *testing.T) {
 	defer func() {
 		logOutput := logBuffer.String()
 		for _, msg := range []string{
-			"Nonexistent professor reference found for section ID ObjectID(\"67d07ee0c972c18731e23bea\")!",
-			"Referenced professor key: {Naim Bugra Ozel}",
+			"Nonexistent professor reference found for section ID ObjectID(\"69cda9299bb0b8cd4cf4c732\")!",
+			"Referenced professor key: {Jieying Zhang}",
 		} {
 			if !strings.Contains(logOutput, msg) {
 				t.Errorf("The function didn't log correct message. \nExpected \"%v\"\nGot \"%v\"", msg, logOutput)
