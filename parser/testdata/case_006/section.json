@@ -1,7 +1,11 @@
 {
 	"_id": "69cda9299bb0b8cd4cf4c72f",
 	"section_number": "001",
-	"course_reference": "69cda9299bb0b8cd4cf4c72e",
+	"course_reference": {
+		"subject_prefix": "THEA",
+		"course_number": "1310",
+		"catalog_year": "24"
+	},
 	"section_corequisites": null,
 	"academic_session": {
 		"name": "25S",
@@ -9,7 +13,10 @@
 		"end_date": "2025-05-16T00:00:00-05:00"
 	},
 	"professors": [
-		"69cda9299bb0b8cd4cf4c730"
+		{
+			"first_name": "Damian",
+			"last_name": "Enyaosah"
+		}
 	],
 	"teaching_assistants": [],
 	"internal_class_number": "24043",

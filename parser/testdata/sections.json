@@ -2,7 +2,11 @@
 	{
 		"_id": "69cda9299bb0b8cd4cf4c732",
 		"section_number": "003",
-		"course_reference": "69cda9299bb0b8cd4cf4c731",
+		"course_reference": {
+			"subject_prefix": "ACCT",
+			"course_number": "2301",
+			"catalog_year": "24"
+		},
 		"section_corequisites": null,
 		"academic_session": {
 			"name": "25S",
@@ -10,8 +14,14 @@
 			"end_date": "2025-05-16T00:00:00-05:00"
 		},
 		"professors": [
-			"69cda9299bb0b8cd4cf4c733",
-			"69cda9299bb0b8cd4cf4c734"
+			{
+				"first_name": "Naim Bugra",
+				"last_name": "Ozel"
+			},
+			{
+				"first_name": "Jieying",
+				"last_name": "Zhang"
+			}
 		],
 		"teaching_assistants": [
 			{
@@ -74,7 +84,11 @@
 	{
 		"_id": "69cda9299bb0b8cd4cf4c735",
 		"section_number": "001",
-		"course_reference": "69cda9299bb0b8cd4cf4c731",
+		"course_reference": {
+			"subject_prefix": "ACCT",
+			"course_number": "2301",
+			"catalog_year": "24"
+		},
 		"section_corequisites": null,
 		"academic_session": {
 			"name": "25S",
@@ -82,8 +96,14 @@
 			"end_date": "2025-05-16T00:00:00-05:00"
 		},
 		"professors": [
-			"69cda9299bb0b8cd4cf4c734",
-			"69cda9299bb0b8cd4cf4c733"
+			{
+				"first_name": "Jieying",
+				"last_name": "Zhang"
+			},
+			{
+				"first_name": "Naim Bugra",
+				"last_name": "Ozel"
+			}
 		],
 		"teaching_assistants": [
 			{
@@ -146,7 +166,11 @@
 	{
 		"_id": "69cda9299bb0b8cd4cf4c737",
 		"section_number": "501",
-		"course_reference": "69cda9299bb0b8cd4cf4c736",
+		"course_reference": {
+			"subject_prefix": "BA",
+			"course_number": "1320",
+			"catalog_year": "24"
+		},
 		"section_corequisites": null,
 		"academic_session": {
 			"name": "25S",
@@ -154,7 +178,10 @@
 			"end_date": "2025-05-16T00:00:00-05:00"
 		},
 		"professors": [
-			"69cda9299bb0b8cd4cf4c738"
+			{
+				"first_name": "Peter",
+				"last_name": "Lewin"
+			}
 		],
 		"teaching_assistants": [
 			{
@@ -214,7 +241,11 @@
 	{
 		"_id": "69cda9299bb0b8cd4cf4c73a",
 		"section_number": "016",
-		"course_reference": "69cda9299bb0b8cd4cf4c739",
+		"course_reference": {
+			"subject_prefix": "BIOL",
+			"course_number": "6111",
+			"catalog_year": "24"
+		},
 		"section_corequisites": null,
 		"academic_session": {
 			"name": "25S",
@@ -222,7 +253,10 @@
 			"end_date": "2025-05-16T00:00:00-05:00"
 		},
 		"professors": [
-			"69cda9299bb0b8cd4cf4c73b"
+			{
+				"first_name": "Tian",
+				"last_name": "Hong"
+			}
 		],
 		"teaching_assistants": [],
 		"internal_class_number": "29611",
@@ -252,7 +286,11 @@
 	{
 		"_id": "69cda9299bb0b8cd4cf4c73d",
 		"section_number": "201",
-		"course_reference": "69cda9299bb0b8cd4cf4c73c",
+		"course_reference": {
+			"subject_prefix": "AERO",
+			"course_number": "3320",
+			"catalog_year": "24"
+		},
 		"section_corequisites": null,
 		"academic_session": {
 			"name": "25S",
@@ -288,7 +326,11 @@
 	{
 		"_id": "69cda9299bb0b8cd4cf4c73f",
 		"section_number": "002",
-		"course_reference": "69cda9299bb0b8cd4cf4c73e",
+		"course_reference": {
+			"subject_prefix": "AERO",
+			"course_number": "4320",
+			"catalog_year": "24"
+		},
 		"section_corequisites": null,
 		"academic_session": {
 			"name": "25S",
@@ -339,7 +381,11 @@
 	{
 		"_id": "69cda9299bb0b8cd4cf4c741",
 		"section_number": "001",
-		"course_reference": "69cda9299bb0b8cd4cf4c740",
+		"course_reference": {
+			"subject_prefix": "THEA",
+			"course_number": "1310",
+			"catalog_year": "24"
+		},
 		"section_corequisites": null,
 		"academic_session": {
 			"name": "25S",
@@ -347,7 +393,10 @@
 			"end_date": "2025-05-16T00:00:00-05:00"
 		},
 		"professors": [
-			"69cda9299bb0b8cd4cf4c742"
+			{
+				"first_name": "Damian",
+				"last_name": "Enyaosah"
+			}
 		],
 		"teaching_assistants": [],
 		"internal_class_number": "24043",

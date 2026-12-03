@@ -1,7 +1,11 @@
 {
 	"_id": "69cda9299bb0b8cd4cf4c721",
 	"section_number": "001",
-	"course_reference": "69cda9299bb0b8cd4cf4c720",
+	"course_reference": {
+		"subject_prefix": "ACCT",
+		"course_number": "2301",
+		"catalog_year": "24"
+	},
 	"section_corequisites": null,
 	"academic_session": {
 		"name": "25S",
@@ -9,8 +13,14 @@
 		"end_date": "2025-05-16T00:00:00-05:00"
 	},
 	"professors": [
-		"69cda9299bb0b8cd4cf4c722",
-		"69cda9299bb0b8cd4cf4c723"
+		{
+			"first_name": "Jieying",
+			"last_name": "Zhang"
+		},
+		{
+			"first_name": "Naim Bugra",
+			"last_name": "Ozel"
+		}
 	],
 	"teaching_assistants": [
 		{

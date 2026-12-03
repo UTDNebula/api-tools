@@ -157,7 +157,7 @@ func TestCourseReferencePass(t *testing.T) {
 
 		sectionKey := schema.CourseSectionKey{
 			Section_number: section.Section_number,
-			Term: section.Academic_session.Name,
+			Term:           section.Academic_session.Name,
 		}
 
 		courseSectionMap[courseKey][sectionKey] = section
@@ -216,9 +216,9 @@ func TestSectionReferenceProfPass(t *testing.T) {
 	profs := make(map[schema.ProfessorKey]*schema.Professor)
 
 	for _, professor := range testProfessors {
-		profKey := schema.ProfessorKey {
+		profKey := schema.ProfessorKey{
 			First_name: professor.First_name,
-			Last_name: professor.Last_name,
+			Last_name:  professor.Last_name,
 		}
 		profs[profKey] = professor
 	}
@@ -248,9 +248,9 @@ func TestSectionReferenceProfFail(t *testing.T) {
 
 	for i, professor := range testProfessors {
 		if i != 0 {
-			profKey := schema.ProfessorKey {
+			profKey := schema.ProfessorKey{
 				First_name: professor.First_name,
-				Last_name: professor.Last_name,
+				Last_name:  professor.Last_name,
 			}
 			profs[profKey] = professor
 		}
@@ -291,8 +291,8 @@ func TestSectionReferenceCourse(t *testing.T) {
 	for _, course := range testCourses {
 		courseKey := schema.CourseKey{
 			Subject_prefix: course.Subject_prefix,
-			Course_number: course.Course_number,
-			Catalog_year: course.Catalog_year,
+			Course_number:  course.Course_number,
+			Catalog_year:   course.Catalog_year,
 		}
 		coursesByKey[courseKey] = course
 	}
@@ -441,7 +441,7 @@ func testCourseReferenceFail(fail string, courseIx int, sectionIx int, t *testin
 
 			sectionKey := schema.CourseSectionKey{
 				Section_number: section.Section_number,
-				Term: section.Academic_session.Name,
+				Term:           section.Academic_session.Name,
 			}
 
 			if sectionIx != i {
@@ -460,7 +460,7 @@ func testCourseReferenceFail(fail string, courseIx int, sectionIx int, t *testin
 
 			sectionKey := schema.CourseSectionKey{
 				Section_number: section.Section_number,
-				Term: section.Academic_session.Name,
+				Term:           section.Academic_session.Name,
 			}
 			courseSectionMap[courseKey][sectionKey] = section
 
@@ -486,8 +486,8 @@ func testCourseReferenceFail(fail string, courseIx int, sectionIx int, t *testin
 		failCourse = testCourses[courseIx]
 		failCourseKey := schema.CourseKey{
 			Subject_prefix: failCourse.Subject_prefix,
-			Course_number: failCourse.Course_number,
-			Catalog_year: failCourse.Catalog_year,
+			Course_number:  failCourse.Course_number,
+			Catalog_year:   failCourse.Catalog_year,
 		}
 
 		expectedMsgs = []string{
@@ -498,8 +498,8 @@ func testCourseReferenceFail(fail string, courseIx int, sectionIx int, t *testin
 		failCourse = testCourses[courseIx]
 		failCourseKey := schema.CourseKey{
 			Subject_prefix: failCourse.Subject_prefix,
-			Course_number: failCourse.Course_number,
-			Catalog_year: failCourse.Catalog_year,
+			Course_number:  failCourse.Course_number,
+			Catalog_year:   failCourse.Catalog_year,
 		}
 		failSection := testSections[sectionIx]
 

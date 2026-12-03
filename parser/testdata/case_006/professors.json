@@ -17,7 +17,12 @@
 		"image_uri": "",
 		"office_hours": null,
 		"sections": [
-			"69cda9299bb0b8cd4cf4c72f"
+			{
+				"subject_prefix": "THEA",
+				"course_number": "1310",
+				"section_number": "001",
+				"term": "25S"
+			}
 		]
 	}
 ]

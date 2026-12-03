@@ -55,7 +55,7 @@ func parseSection(rowInfo map[string]*goquery.Selection, classInfo map[string]st
 
 	courseSectionKey := schema.CourseSectionKey{
 		Section_number: sectionNumber,
-		Term: session.Name,
+		Term:           session.Name,
 	}
 
 	profSectionKey := schema.ProfSectionKey{
@@ -68,7 +68,7 @@ func parseSection(rowInfo map[string]*goquery.Selection, classInfo map[string]st
 	section := schema.Section{
 		Id:                    id,
 		Section_number:        sectionNumber,
-		Course:                courseKey,
+		Course_reference:      courseKey,
 		Academic_session:      session,
 		Professors:            parseProfessors(profSectionKey, rowInfo),
 		Teaching_assistants:   getTeachingAssistants(rowInfo),

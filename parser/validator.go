@@ -27,7 +27,7 @@ func validate() {
 
 		sectionKey := schema.CourseSectionKey{
 			Section_number: section.Section_number,
-			Term: section.Academic_session.Name,
+			Term:           section.Academic_session.Name,
 		}
 		courseSectionsByKey[courseKey][sectionKey] = section
 	}
@@ -36,8 +36,8 @@ func validate() {
 	for _, course := range Courses {
 		courseKey := schema.CourseKey{
 			Subject_prefix: course.Subject_prefix,
-			Course_number: course.Course_number,
-			Catalog_year: course.Catalog_year,
+			Course_number:  course.Course_number,
+			Catalog_year:   course.Catalog_year,
 		}
 		courseByKey[courseKey] = course
 	}
@@ -46,7 +46,7 @@ func validate() {
 	for _, professor := range Professors {
 		professorKey := schema.ProfessorKey{
 			First_name: professor.First_name,
-			Last_name: professor.Last_name,
+			Last_name:  professor.Last_name,
 		}
 		profByKey[professorKey] = professor
 	}
@@ -107,8 +107,8 @@ func valDuplicateCourses(course1 *schema.Course, course2 *schema.Course) {
 func valCourseReference(course *schema.Course, courseSections map[schema.CourseKey]map[schema.CourseSectionKey]*schema.Section) {
 	courseKey := schema.CourseKey{
 		Subject_prefix: course.Subject_prefix,
-		Course_number: course.Course_number,
-		Catalog_year: course.Catalog_year,
+		Course_number:  course.Course_number,
+		Catalog_year:   course.Catalog_year,
 	}
 
 	if sections, sectionsExist := courseSections[courseKey]; sectionsExist {
@@ -147,9 +147,9 @@ func valSectionReferenceProf(section *schema.Section, profs map[schema.Professor
 	for _, profKey := range section.Professors {
 		profSectionKey := schema.ProfSectionKey{
 			Subject_prefix: section.Course_reference.Subject_prefix,
-			Course_number: section.Course_reference.Course_number,
+			Course_number:  section.Course_reference.Course_number,
 			Section_number: section.Section_number,
-			Term: section.Academic_session.Name,
+			Term:           section.Academic_session.Name,
 		}
 
 		professor, exists := profs[profKey]
@@ -182,9 +182,9 @@ func valSectionReferenceCourse(section *schema.Section, coursesByKey map[schema.
 
 // Validate if the professors are duplicate
 func valDuplicateProfs(prof1 *schema.Professor, prof2 *schema.Professor) {
-	if prof1.First_name == prof2.First_name && 
-		 prof1.Last_name == prof2.Last_name && 
-		 prof1.Profile_uri == prof2.Profile_uri {
+	if prof1.First_name == prof2.First_name &&
+		prof1.Last_name == prof2.Last_name &&
+		prof1.Profile_uri == prof2.Profile_uri {
 		log.Printf("Duplicate professor found!")
 		log.Printf("Professor 1: %v\n\nProfessor 2: %v", prof1, prof2)
 		log.Panic("Professors failed to validate!")

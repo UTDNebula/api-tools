@@ -1,7 +1,11 @@
 {
 	"_id": "69cda9299bb0b8cd4cf4c728",
 	"section_number": "016",
-	"course_reference": "69cda9299bb0b8cd4cf4c727",
+	"course_reference": {
+		"subject_prefix": "BIOL",
+		"course_number": "6111",
+		"catalog_year": "24"
+	},
 	"section_corequisites": null,
 	"academic_session": {
 		"name": "25S",
@@ -9,7 +13,10 @@
 		"end_date": "2025-05-16T00:00:00-05:00"
 	},
 	"professors": [
-		"69cda9299bb0b8cd4cf4c729"
+		{
+			"first_name": "Tian",
+			"last_name": "Hong"
+		}
 	],
 	"teaching_assistants": [],
 	"internal_class_number": "29611",

@@ -287,11 +287,7 @@ func ScrapeProfiles(outDir string) {
 			Profile_uri:  link,
 			Image_uri:    imageUri,
 			Office_hours: []schema.Meeting{},
-<<<<<<< HEAD
 			Sections:     []schema.ProfSectionKey{},
-=======
-			Sections:     []bson.ObjectID{},
->>>>>>> 22601c93bbcc29bd4497da99cca8f47268acb4f8
 		})
 
 		utils.VPrintf("Scraped profile for %s %s!", firstName, lastName)

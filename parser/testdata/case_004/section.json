@@ -1,7 +1,11 @@
 {
 	"_id": "69cda9299bb0b8cd4cf4c72b",
 	"section_number": "201",
-	"course_reference": "69cda9299bb0b8cd4cf4c72a",
+	"course_reference": {
+		"subject_prefix": "AERO",
+		"course_number": "3320",
+		"catalog_year": "24"
+	},
 	"section_corequisites": null,
 	"academic_session": {
 		"name": "25S",

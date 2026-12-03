@@ -17,7 +17,12 @@
 		"image_uri": "",
 		"office_hours": null,
 		"sections": [
-			"69cda9299bb0b8cd4cf4c725"
+			{
+				"subject_prefix": "BA",
+				"course_number": "1310",
+				"section_number": "501",
+				"term": "25S"
+			}
 		]
 	}
 ]

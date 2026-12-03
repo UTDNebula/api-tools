@@ -29,9 +29,9 @@ func parseProfessors(sectionKey schema.ProfSectionKey, rowInfo map[string]*goque
 
 		profKey := firstName + lastName
 
-		professorKey := schema.ProfessorKey {
+		professorKey := schema.ProfessorKey{
 			First_name: firstName,
-			Last_name: lastName,
+			Last_name:  lastName,
 		}
 
 		prof, profExists := Professors[profKey]

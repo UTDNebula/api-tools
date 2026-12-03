@@ -16,7 +16,10 @@
 		"corequisites": null,
 		"co_or_pre_requisites": null,
 		"sections": [
-			"69cda9299bb0b8cd4cf4c73f"
+			{
+				"section_number": "002",
+				"term": "25S"
+			}
 		],
 		"lecture_contact_hours": "",
 		"laboratory_contact_hours": "",
@@ -41,7 +44,10 @@
 		"corequisites": null,
 		"co_or_pre_requisites": null,
 		"sections": [
-			"69cda9299bb0b8cd4cf4c741"
+			{
+				"section_number": "001",
+				"term": "25S"
+			}
 		],
 		"lecture_contact_hours": "3",
 		"laboratory_contact_hours": "0",
@@ -66,8 +72,14 @@
 		"corequisites": null,
 		"co_or_pre_requisites": null,
 		"sections": [
-			"69cda9299bb0b8cd4cf4c732",
-			"69cda9299bb0b8cd4cf4c735"
+			{
+				"section_number": "003",
+				"term": "25S"
+			},
+			{
+				"section_number": "001",
+				"term": "25S"
+			}
 		],
 		"lecture_contact_hours": "3",
 		"laboratory_contact_hours": "0",
@@ -92,7 +104,10 @@
 		"corequisites": null,
 		"co_or_pre_requisites": null,
 		"sections": [
-			"69cda9299bb0b8cd4cf4c737"
+			{
+				"section_number": "501",
+				"term": "25S"
+			}
 		],
 		"lecture_contact_hours": "3",
 		"laboratory_contact_hours": "0",
@@ -117,7 +132,10 @@
 		"corequisites": null,
 		"co_or_pre_requisites": null,
 		"sections": [
-			"69cda9299bb0b8cd4cf4c73a"
+			{
+				"section_number": "016",
+				"term": "25S"
+			}
 		],
 		"lecture_contact_hours": "1",
 		"laboratory_contact_hours": "0",
@@ -142,7 +160,10 @@
 		"corequisites": null,
 		"co_or_pre_requisites": null,
 		"sections": [
-			"69cda9299bb0b8cd4cf4c73d"
+			{
+				"section_number": "201",
+				"term": "25S"
+			}
 		],
 		"lecture_contact_hours": "",
 		"laboratory_contact_hours": "",
