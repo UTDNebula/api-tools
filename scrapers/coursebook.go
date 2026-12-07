@@ -37,6 +37,14 @@ const (
 
 // ScrapeCoursebook scrapes utd coursebook for the provided term (semester)
 func ScrapeCoursebook(term string, startPrefix string, outDir string, resume bool) {
+
+	// Make output folder called coursebook, copied from mazevo scraper
+	outDir = filepath.Join(outDir, "coursebook")
+	err := os.MkdirAll(outDir, 0777)
+	if err != nil {
+		log.Panic(err)
+	}
+
 	if startPrefix != "" && !prefixRegex.MatchString(startPrefix) {
 		log.Fatalf("Invalid starting prefix %s, must match format cp_{abcde}", startPrefix)
 	}
