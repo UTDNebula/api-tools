@@ -66,7 +66,7 @@ Run the tool by changing directory using `cd` to the `api-tools` directory and r
 | `./api-tools -scrape -academicCalendars` | Scrapes academic calendar PDFs. |
 | `./api-tools -scrape -astra` | Scrapes Astra data. |
 | `./api-tools -scrape -cometCalendar` | Scrapes Comet Calendar data. |
-| `./api-tools -scrape -coursebook -term 24F` | Scrapes coursebook data for Fall 2024.<br>• Use `-resume` to continue from last prefix.<br>• Use `-startprefix [prefix]` to begin at a specific course prefix. |
+| `./api-tools -scrape -coursebook -term 24F` | Scrapes coursebook data for Fall 2024. Use two digits followed by S, U, or F (case-insensitive). Both `24F` and `24f` use the `24f` directory.<br>• Use `-resume` to continue from last prefix.<br>• Use `-startprefix [prefix]` to begin at a specific course prefix. |
 | `./api-tools -scrape -discounts` | Scrapes discount programs. |
 | `./api-tools -scrape -degrees` | Scrapes degrees data |
 | `./api-tools -scrape -map` | Scrapes UTD Map data. |
