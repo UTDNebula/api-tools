@@ -123,9 +123,6 @@ func main() {
 		case *scrapeProfiles:
 			scrapers.ScrapeProfiles(*outDir)
 		case *scrapeCoursebook:
-			if *term == "" {
-				log.Panic("No term specified for coursebook scraping! Use -term to specify.")
-			}
 			scrapers.ScrapeCoursebook(*term, *startPrefix, *outDir, *resume)
 		case *scrapeDiscounts:
 			scrapers.ScrapeDiscounts(*outDir)

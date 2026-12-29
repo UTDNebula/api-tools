@@ -26,7 +26,7 @@ import (
 
 var (
 	prefixRegex = regexp.MustCompile("^cp_[a-z]{1,5}$")
-	termRegex   = regexp.MustCompile("[0-9]{1,2}[sfu]")
+	termRegex   = regexp.MustCompile("^[0-9]{2}[sfuSFU]$")
 )
 
 const (
@@ -35,13 +35,21 @@ const (
 	httpTimeout    = 10 * time.Second
 )
 
+func normalizeCoursebookTerm(term string) (string, error) {
+	if !termRegex.MatchString(term) {
+		return "", fmt.Errorf("invalid CourseBook term %q: expected two digits followed by S, F or U (e.g. -term 24F)", term)
+	}
+	return strings.ToLower(term), nil
+}
+
 // ScrapeCoursebook scrapes utd coursebook for the provided term (semester)
 func ScrapeCoursebook(term string, startPrefix string, outDir string, resume bool) {
 	if startPrefix != "" && !prefixRegex.MatchString(startPrefix) {
 		log.Fatalf("Invalid starting prefix %s, must match format cp_{abcde}", startPrefix)
 	}
-	if !termRegex.MatchString(term) {
-		log.Fatalf("Invalid term %s, must match format {00-99}{s/f/u}", term)
+	term, err := normalizeCoursebookTerm(term)
+	if err != nil {
+		log.Fatal(err)
 	}
 
 	scraper := newCoursebookScraper(term, outDir)
